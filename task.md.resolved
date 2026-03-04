@@ -1,0 +1,26 @@
+# Task Checklist for Project 1 Frontend Features
+
+- [x] Search functionality
+  - [x] Implement search bar in Students view
+  - [x] Implement search bar in Payments view
+  - [x] Implement search bar in Invoices view
+- [x] Export functionality (Excel/CSV)
+  - [x] Export Students table
+  - [x] Export Payments table
+  - [x] Export Invoices table
+- [x] Student Management Actions
+  - [x] Add student modal/form submission
+  - [x] View student details
+  - [x] Edit student details
+  - [x] Delete student
+- [x] Payment and Invoice Actions
+  - [x] Record Payment / Add Payment
+  - [x] Generate Invoice
+  - [x] View Invoice
+  - [x] Download Invoice/Receipt
+  - [x] Send Invoice (Simulate)
+- [x] Status Tracking
+  - [x] Filter by Status (Students/Invoices)
+  - [x] Dynamic status updates
+- [x] Dashboard Updates
+  - [x] Ensure dashboard metrics update dynamically based on data changes

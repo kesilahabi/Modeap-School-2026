@@ -1,0 +1,62 @@
+# Frontend Interactivity Implementation Plan
+
+This plan details the steps required to implement the missing interactivity in the School Billing App frontend. We will primarily modify [app.js](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js) to add JavaScript logic for the requested features: search, filter, export, edit, delete, download, and view actions. The dashboard and lists will be made fully reactive to state changes.
+
+## Proposed Changes
+
+### Core Logic ([app.js](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js))
+
+We will introduce new JavaScript functions and attach event listeners to handle the interactivity. 
+
+#### [MODIFY] [app.js](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js)
+
+1.  **State Management & Rendering Refactor**:
+    *   Currently, [loadView](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js#733-751) renders the view once.
+    *   *Change*: Refactor the views so they re-render when the `state` changes (e.g., after adding a student or recording a payment). This ensures the dashboard and tables always show up-to-date data. We'll add a `reRenderCurrentView()` function.
+
+2.  **Search Functionality**:
+    *   *Students View*: Implement an `oninput` handler on the search input to filter the `state.students` array by name or student number and re-render the table.
+    *   *Payments View*: Implement an `oninput` handler on the search input to filter `state.payments` by student name or receipt number.
+    *   *Invoices View*: Implement an `oninput` handler on the search input to filter `state.invoices` by student name or invoice number.
+
+3.  **Filtration Mechanism**:
+    *   *Invoices View*: Add an `onchange` handler to the Status dropdown to filter invoices by Paid, Pending, or Partial.
+    *   *Payments View*: Implement the generic Filter button (might require adding a modal or simple dropdown to filter by date/term).
+    *   *Fee Structure View*: Implement filtering by Form Level, Student Type, and Term.
+
+4.  **Student Management Actions (CRUD)**:
+    *   *View*: Clicking the eye icon will open a modal detailing the student's info, recent payments, and invoices.
+    *   *Edit*: Add an edit button next to the view button to open a pre-filled modal allowing modification of student details.
+    *   *Delete*: Add a delete button to remove a student from `state.students` (with a confirmation prompt) and re-render.
+
+5.  **Invoice and Document Actions**:
+    *   *View Invoice*: Clicking View opens a printable modal of the invoice details.
+    *   *Download/Export*: 
+        *   Implement a simple CSV export function. We'll attach this to the "Export" button on the Payments page and the "Download" button on the Invoices page. It will convert the relevant array (e.g., `state.payments`) to CSV format and trigger a file download.
+    *   *Send Invoice*: Simulate sending an email/SMS by showing a success toast/alert.
+
+6.  **Dashboard Reactivity**:
+    *   Ensure that the Dashboard's calculated totals (Total Students, Revenue, Outstanding Balance, Charts) dynamically recalculate based on the current `state` when the dashboard view is loaded, rather than using static math.
+
+### UI Adjustments ([index.html](file:///c:/Users/kesil/OneDrive/Desktop/project%201/index.html) & Modals in [app.js](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js))
+
+#### [MODIFY] [app.js](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js)
+
+1.  **Inject New Modals**:
+    *   Inject HTML templates into the `modalsContainer.innerHTML` block for:
+        *   `view-student-modal`
+        *   `edit-student-modal`
+        *   `view-invoice-modal`
+2.  **Update Table Actions**:
+    *   Modify the [render](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js#570-627) functions inside the `views` object in [app.js](file:///c:/Users/kesil/OneDrive/Desktop/project%201/app.js) to add `onclick` handlers (e.g., `onclick="deleteStudent('${s.no}')"`) to the action buttons (View, Edit, Delete, Download).
+
+## Verification Plan
+
+### Manual Verification
+As this is purely frontend logic running in the browser, testing will be done manually by opening [index.html](file:///c:/Users/kesil/OneDrive/Desktop/project%201/index.html) in the browser and testing the workflows.
+
+1.  **Search Test**: Type a student's name into the Students search bar; verify the list filters correctly.
+2.  **Delete Test**: Click the delete icon on a student; verify they disappear from the list and the Total Students count on the dashboard decreases.
+3.  **Add Test**: Add a new payment; verify it appears in the Payments list and the Dashboard Revenue increases.
+4.  **Export Test**: Click the "Export" button on the Payments view; verify a `.csv` file is downloaded containing the payment records.
+5.  **View Test**: Click the "View" button on an invoice; verify a modal opens showing the invoice details.

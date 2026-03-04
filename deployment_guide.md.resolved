@@ -1,0 +1,41 @@
+# Deploying School Billing App to Vercel
+
+Since you explicitly asked for a step-by-step guide without relying on the command line/terminal, here is how you can deploy your completed Project 1 (School Billing App) using GitHub and Vercel.
+
+## Step 1: Upload Your Code to GitHub (No Terminal Needed)
+
+1.  **Create a GitHub Account:** If you don't have one, go to [GitHub](https://github.com/) and sign up.
+2.  **Create a New Repository:**
+    *   Click the **"+" icon** in the top-right corner of GitHub and select **New repository**.
+    *   Name your repository (e.g., `school-billing-app`).
+    *   Choose **Public** or **Private**.
+    *   Leave the initialization options empty (don't add a README or `.gitignore` just yet).
+    *   Click **Create repository**.
+3.  **Upload Your Files via the Web Interface:**
+    *   On the next page, you'll see an option to **"uploading an existing file"**. Click that link.
+    *   Drag and drop the contents of your `C:\Users\kesil\OneDrive\Desktop\project 1` folder directly into the GitHub upload box.
+        *   Make sure you drag the *files* (`index.html`, `index.css`, `app.js`, etc.), not just the outer folder itself.
+    *   Once the files are uploaded, scroll down to the "Commit changes" section, write a short message like "Initial commit of School Billing App", and click the **Commit changes** button.
+
+## Step 2: Deploy to Vercel
+
+1.  **Create a Vercel Account:** Go to [Vercel](https://vercel.com/) and sign up using your **GitHub account**. This is the easiest method as it automatically links the two platforms.
+2.  **Import Your Project:**
+    *   Once logged into Vercel, click the **"Add New..."** button in the dashboard and select **Project**.
+    *   Under the "Import Git Repository" section, you should see the `school-billing-app` repository you just created on GitHub.
+    *   Click the **Import** button next to it.
+3.  **Configure and Deploy:**
+    *   Vercel will ask you to configure the project. Since this is a simple HTML/CSS/JS frontend application, Vercel will auto-detect everything correctly.
+    *   You don't need to change any Framework Preset or Build Commands.
+    *   Simply click the **Deploy** button.
+4.  **Wait for Deployment:** Vercel will now build and deploy your site. This usually takes less than a minute.
+5.  **View Your Live Site:** Once finished, Vercel will show a success screen with a preview of your app. Click on the generated domain name (e.g., `school-billing-app-yourname.vercel.app`) to view your live, online application!
+
+## Step 3: Future Updates
+
+Whenever you make changes to your local files in the future:
+1. Go back to your repository on GitHub.
+2. Click **Add file** -> **Upload files**.
+3. Drag and drop your updated files (like `app.js`) to overwrite the old ones.
+4. Commit the changes.
+5. **Vercel will automatically detect the changes and redeploy your live site!** You won't have to touch Vercel again for updates.
